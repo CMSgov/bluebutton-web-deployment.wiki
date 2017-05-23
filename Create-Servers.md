@@ -6,11 +6,31 @@ Three servers are required in an environment:
 2. [Postgres Database Server](#postgres-database-server)
 3. [Application Server](#application-server)
 
+Playbooks are provided for each server
+
 ## Ansible Management Server
 
 The Ansible Management Server is created first. It is used to configure and manage the other servers in the environment.
 
+    playbook/mgmtserver
 
+Access the AWS EC2 Console and create a RHEL 7.x Server using a suitable gold image in the relevant VPC environment. Once the server has launched connect to it via SSH to ensure it is accessible.
+
+Make a note of the server name or ip address. This will be used to set the build_target variable in the next step.
+
+Run the build_ansible playbook:
+
+    
+    ansible-playbook playbook/mgmtserver/build_ansible.yml  --extra-vars "build_target=**ip_address** env=dev" \
+    --vault-password-file **vault_pass.txt** \
+    --private-key **private_pem_key_for_server
+    
+When the playbook successfully completes connect to the MGMT Server and complete the security configuration. This involves:
+
+* creating aws credentials and config files
+* Setup pen files to be used to access other servers that will be created in the environment
+* Configuring /etc/ansible/hosts
+ 
 
 ## Postgres Database Server
 
