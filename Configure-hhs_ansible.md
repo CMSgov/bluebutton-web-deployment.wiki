@@ -10,7 +10,7 @@ In this section we will explain how variables are inherited by hhs_ansible.
 * [Common Variables and all_var.yml](#common-variables-and-all_varyml)
 * [Environment-specific Variables](#environment-specific-variables)
 * [Secure Environment-specific Variables](#secure-environment-specific-variables)
-* Task/Role-specific Variables
+* [Task/Role-specific Variables](#taskrole-sepcific-variables)
 
 ## Command Line Variables
 
@@ -77,7 +77,8 @@ A vault file is required for each environment. For example:
 
    vault/env/dev/vault.yml
 
+## Task/Role-specific Variables
 
+Variables that are used only in a single playbook or role script can be assigned in the vars section of the relevant script.
 
 [Back to Home Page](https://github.com/HHSIDEAlab/hhs_ansible/wiki)
-
