@@ -1,4 +1,4 @@
-# Configuring his_ansible
+# Configuring hhs_ansible
 
 hhs_ansible must be configured to recognize the VPC environment it will deploy servers in to. This requires two variable files to be updated.
 
