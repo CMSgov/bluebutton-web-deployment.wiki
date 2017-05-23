@@ -79,6 +79,5 @@ A vault file is required for each environment. For example:
 
 
 
-[Back to Home Page]()
-
+[Back to Home Page](https://github.com/HHSIDEAlab/hhs_ansible/wiki)
 
