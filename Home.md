@@ -18,7 +18,7 @@ Deploying his_ansible will require you to create "service accounts." It is highl
 ## Documentation
 
 * [[Configure hhs_ansible]]
-* Create Servers
+* [[Create Servers]]
 * Install Software
 * Configure Application
 * Manage Patches and Updates
