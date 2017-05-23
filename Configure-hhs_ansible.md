@@ -81,4 +81,4 @@ A vault file is required for each environment. For example:
 
 Variables that are used only in a single playbook or role script can be assigned in the vars section of the relevant script.
 
-[Back to Home Page](https://github.com/HHSIDEAlab/hhs_ansible/wiki)
+[Back to Home Page](/wiki/)
