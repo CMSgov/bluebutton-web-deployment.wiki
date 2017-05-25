@@ -35,11 +35,29 @@ When the playbook successfully completes connect to the MGMT Server and complete
 
 ## Postgres Database Server
 
+Review the create_ script: _create_server_base.yml_
 
+Confirm that the following line is launching the correct ami image:
 
+    image: "ami-f070abe6" # Change the AMI, from which you want to launch the server
+
+This should be a RHEL image with FIPS 140.2 enabled. From the /hhs_ansible/hhs_ansible directory run:
+
+     ansible-playbook playbook/dataserver/create_server_base.yml \
+     --extra-vars 'env=**dev** cf_platform_version=**version_number**' \
+     --vault-password-file **vault_pass.txt** \
+     --private-key **private_pem_key_for_server**
+
+This script attaches an encrypted volume that is used to store Postgres data.
+The script automatically runs the build_ process to install and configure Postgres:
+
+    playbook/dataserver/build_database.yml  
+
+Upon completion of the database server build check _/etc/ansible/hosts_ to confirm the ip address of the server has been inserted into the [dbservers] section of the file.
 
 ## Application Server
 
+Once the database server has been built the Application Server(s) can be created and built.
 
 
 
