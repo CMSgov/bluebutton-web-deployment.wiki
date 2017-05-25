@@ -57,8 +57,22 @@ Upon completion of the database server build check _/etc/ansible/hosts_ to confi
 
 ## Application Server
 
-Once the database server has been built the Application Server(s) can be created and built.
+Once the database server has been built the Application Server(s) can be created and built. Confirm that the following line is launching the correct ami image:
 
+     image: "ami-fdde41eb" # Change the AMI, from which you want to launch the server
+
+The App Server should be built from a RHEL 7.3 Gold Image.
+
+     ansible-playbook playbook/appserver/create_apps_base_ami.yml \
+     --extra-vars 'env=**dev** cf_platform_version=**version_number**' \
+     --vault-password-file **vault_pass.txt** \
+     --private-key **private_pem_key_for_server**
+
+The script automatically runs the build_ process to install and configure the appserver and connect it to the application load balancer:
+
+    playbook/appserver/build_appserver.yml
+
+Multiple app servers can be launched and connected to the Application Load Balancer  
 
 
 [[Home]]
