@@ -6,8 +6,8 @@ Update scripts should be written in a modular way to allow the changes to be inc
 
 Update_ scripts fall into two main types:
 
-  1. Regular updates. For example to apply a new version of the application code into an environment.
-  2. Patch updates. One-off changes as a result of a vulnerability scan
+  1. [Regular updates](#regular-updates). For example to apply a new version of the application code into an environment.
+  2. [Patch updates](#patch-updates). One-off changes as a result of a vulnerability scan
 
 ## Regular updates
 
