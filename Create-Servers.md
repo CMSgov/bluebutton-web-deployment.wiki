@@ -21,9 +21,10 @@ Make a note of the server name or ip address. This will be used to set the build
 Run the build_ansible playbook:
 
     
-    ansible-playbook playbook/mgmtserver/build_ansible.yml  --extra-vars "build_target=**ip_address** env=dev" \
+    ansible-playbook playbook/mgmtserver/build_ansible.yml  \
+    --extra-vars "build_target=**ip_address** env=**dev**" \
     --vault-password-file **vault_pass.txt** \
-    --private-key **private_pem_key_for_server
+    --private-key **private_pem_key_for_server**
     
 When the playbook successfully completes connect to the MGMT Server and complete the security configuration. This involves:
 
