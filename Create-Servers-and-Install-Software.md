@@ -31,6 +31,10 @@ When the playbook successfully completes connect to the MGMT Server and complete
 * creating aws credentials and config files
 * Setup pen files to be used to access other servers that will be created in the environment
 * Configuring /etc/ansible/hosts
+
+Return to the EC2 Console and add two tags to the Ansible Management Server Instance:
+* Layer = MGMT
+* Managed = BB-MANAGED-TEST
  
 
 ## Postgres Database Server
@@ -49,9 +53,15 @@ This should be a RHEL image with FIPS 140.2 enabled. From the /hhs_ansible/hhs_a
      --private-key **private_pem_key_for_server**
 
 This script attaches an encrypted volume that is used to store Postgres data.
-The script automatically runs the build_ process to install and configure Postgres:
 
-    playbook/dataserver/build_database.yml  
+After the **create_** script completes the **build_** script can be run:
+
+     hhs_ansible]# ansible-playbook playbook/dataserver/build_database.yml  \
+     --vault-password-file **vault_pass.txt** \
+     --private-key **private_pem_key_for_server* \
+     --extra-vars 'env=test  cf_platform_version=**version_number** build_target=dbservers'
+
+The **build_** script will also setup the cron jobs to perform hourly, daily and weekly backups to an S3 bucket.
 
 Upon completion of the database server build check _/etc/ansible/hosts_ to confirm the ip address of the server has been inserted into the [dbservers] section of the file.
 
