@@ -82,7 +82,7 @@ The script automatically runs the build_ process to install and configure the ap
 
     playbook/appserver/build_appserver.yml
 
-Multiple app servers can be launched and connected to the Application Load Balancer  
+Multiple app servers can be launched and connected to the Application Load Balancer.  
 
 
 [[Home]]
