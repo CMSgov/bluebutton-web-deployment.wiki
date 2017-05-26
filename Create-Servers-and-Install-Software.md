@@ -73,14 +73,17 @@ Once the database server has been built the Application Server(s) can be created
 
 The App Server should be built from a RHEL 7.3 Gold Image.
 
-     ansible-playbook playbook/appserver/create_apps_base_ami.yml \
+     ansible-playbook playbook/appserver/create_appserver.yml \
      --extra-vars 'env=**dev** cf_platform_version=**version_number**' \
      --vault-password-file **vault_pass.txt** \
      --private-key **private_pem_key_for_server**
 
-The script automatically runs the build_ process to install and configure the appserver and connect it to the application load balancer:
+When the script completes run the **build_** script to install and configure the appserver and connect it to the application load balancer:
 
-    playbook/appserver/build_appserver.yml
+     ansible-playbook playbook/appserver/build_appserver.yml  \
+     --vault-password-file **vault_pass.txt** \
+     --private-key **private_pem_key_for_server** \
+     --extra-vars 'env=**dev**  cf_platform_version=**version_number** build_target=appservers' 
 
 Multiple app servers can be launched and connected to the Application Load Balancer.  
 
