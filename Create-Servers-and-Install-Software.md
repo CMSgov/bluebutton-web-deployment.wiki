@@ -59,7 +59,7 @@ After the **create_** script completes the **build_** script can be run:
      hhs_ansible]# ansible-playbook playbook/dataserver/build_database.yml  \
      --vault-password-file **vault_pass.txt** \
      --private-key **private_pem_key_for_server* \
-     --extra-vars 'env=test  cf_platform_version=**version_number** build_target=dbservers'
+     --extra-vars 'env=**dev**  cf_platform_version=**version_number** build_target=dbservers'
 
 The **build_** script will also setup the cron jobs to perform hourly, daily and weekly backups to an S3 bucket.
 
