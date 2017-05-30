@@ -83,9 +83,15 @@ When the script completes run the **build_** script to install and configure the
      ansible-playbook playbook/appserver/build_appserver.yml  \
      --vault-password-file **vault_pass.txt** \
      --private-key **private_pem_key_for_server** \
-     --extra-vars 'env=**dev**  cf_platform_version=**version_number** build_target=appservers' 
+     --extra-vars 'env=**dev**  cf_platform_version=**version_number**  build_target=appservers  migrate=yes  collectstatic=yes add_groups=yes add_scopes=yes' 
 
 Multiple app servers can be launched and connected to the Application Load Balancer.  
+
+Updating software or adding additional app servers should not require the following parameters:
+* migrate=yes  
+* collectstatic=yes 
+* add_groups=yes 
+* add_scopes=yes
 
 
 [[Home]]
